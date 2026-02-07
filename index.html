@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <style>
+        body {
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 75, 110, 0.2);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+        }
+        h1 { color: #ff4d6d; margin-bottom: 10px; }
+        .timer {
+            font-size: 1.2rem;
+            color: #590d22;
+            margin: 20px 0;
+            padding: 10px;
+            background: #ffe5ec;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        #secretBtn {
+            background-color: #ff4d6d;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        #secretBtn.unlocked {
+            opacity: 1;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 75, 110, 0.4);
+        }
+        .heart {
+            position: absolute;
+            color: #ffb3c1;
+            animation: float 5s linear infinite;
+            top: 100vh;
+        }
+        @keyframes float {
+            to { transform: translateY(-110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Valentine's Surprise 🌹</h1>
+        <p>A secret message is waiting for you...</p>
+        
+        <div class="timer" id="timer">Loading countdown...</div>
+        
+        <button id="secretBtn" disabled onclick="revealSecret()">Unlock Secret Message</button>
+        
+        <div id="secretArea" style="display:none; margin-top:20px; color: #c9184a; font-style: italic;">
+            "You are the best thing that ever happened to me. Happy Valentine's Day, beautiful! ❤️"
+        </div>
+    </div>
+
+    <script>
+        // SET YOUR DATE HERE (Year, Month (0-11), Day, Hour, Minute)
+        const targetDate = new Date(2026, 1, 14, 8, 0, 0); // Feb 14, 2026 at 8:00 AM
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('timer').innerHTML = "The surprise is ready! ✨";
+                const btn = document.getElementById('secretBtn');
+                btn.disabled = false;
+                btn.classList.add('unlocked');
+                btn.innerText = "Open Your Message 💌";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / 1000 / 60) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('timer').innerHTML = 
+                `${days}d ${hours}h ${mins}m ${secs}s until unlocked`;
+        }
+
+        function revealSecret() {
+            document.getElementById('secretArea').style.display = 'block';
+            document.getElementById('secretBtn').style.display = 'none';
+            for(let i=0; i<30; i++) createHeart();
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
